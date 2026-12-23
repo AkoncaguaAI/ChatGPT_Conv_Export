@@ -11,24 +11,28 @@ It is a modified version of [`scripts/export.js`](https://github.com/hoya98/chat
 3. Paste the contents of [`chatgpt_conversation_export.js`](chatgpt_conversation_export.js) and press Enter.
 4. Keep the tab open until the console shows `Done!`. The built-in pauses alone take about 15 minutes per 1,000 chats; downloads add to that.
 
-If the browser asks to allow multiple downloads, accept. Extract all ZIP parts into the same folder so the links in `index.md` work.
+If the browser asks to allow multiple downloads, accept. Extract all ZIP parts into the same folder so the links in `index.html` work.
+
+To read the export, open `index.html` in any browser. No other software is needed. When sharing a chat, send its whole folder so that images and files keep working.
 
 ## Output
 
 ```
 chatgpt-export-YYYY-MM-DD/
-  index.md              table of contents
+  index.html            table of contents, start here
   export_summary.json   export details, errors and skipped files
-  markdown/             one readable transcript per chat
-  json/                 the full API response for each chat
-  files/                uploaded files and generated images, by chat
+  <date>_<title>_<id>/  one folder per chat
+    conversation.html   readable transcript, opens in any browser
+    conversation.md     the same transcript as Markdown
+    conversation.json   the full API response
+    files/              uploaded files and generated images, if any
 ```
 
 ## Differences from the original
 
 | | Original | This version |
 |---|---|---|
-| Output | One JSON file | ZIP with a Markdown and a JSON file per chat, plus an index and summary |
+| Output | One JSON file | ZIP with a folder per chat (HTML, Markdown, JSON and files), plus an index and summary |
 | Uploaded files and images | Lists names and IDs only | Downloads them and links them in the transcripts |
 | `sediment://` file links in messages | Not detected | Detected |
 | Regular chats | Stops at the first page with fewer than 100 chats | Continues until a page comes back empty |
@@ -56,9 +60,12 @@ Edit these in `CONFIG` at the top of the script:
 - The script uses ChatGPT's undocumented web API, which can change without notice.
 - Project export has only been tested against a mock API. Check the console and `export_summary.json` for errors.
 - Only the current workspace is exported. Deleted and temporary chats are not included.
+- Formulas in the HTML files need an internet connection to display properly; offline, their source text is shown.
 - An interrupted export cannot be resumed.
 - The ZIP is not encrypted and contains your chat history. Store it safely and do not commit it to a repository.
 
 ## License
 
 The original script is MIT licensed, copyright (c) 2026 Marc Nock. See [LICENSE](LICENSE). The "`scripts/` directory" mentioned there refers to the original repository.
+
+The script includes [marked](https://github.com/markedjs/marked) 12.0.2, copyright (c) 2011-2024 Christopher Jeffrey, also MIT licensed.
